@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: kuyhub-growlock-render
+    runtime: node
+    plan: free
+    buildCommand: echo "No external packages required"
+    startCommand: node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: PANEL_EDIT_DEBOUNCE_MS
+        value: "5000"
+      - key: POLL_IDLE_MS
+        value: "6000"
+      - key: POLL_FAST_MS
+        value: "1200"
+      - key: ALLOW_NON_ADMIN_GROWLUCK
+        value: "true"
+      - key: ALLOW_PUBLIC_SERVERS
+        value: "true"
+      - key: OWNER_GUILD_ID
+        value: "1577426380256190484"
+      - key: DISCORD_GUARD_CHANNEL_ID
+        value: "1577848947458707637"
+      - key: DISCORD_GUILD_ID
+        value: "1571462194011447406,1577426380256190484"
+      - key: PREMIUM_ORIGIN
+        value: "https://kuyhub-premium.nafsu1121.workers.dev"
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: RELAY_TOKEN
+        sync: false
+      - key: DISCORD_PUBLIC_KEY
+        sync: false
+      - key: DISCORD_ADMIN_IDS
+        sync: false
